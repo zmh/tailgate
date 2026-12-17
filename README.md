@@ -1,10 +1,10 @@
 # Tailgate
 
-**Use apps on another Mac as if they were running on yours, one window at a time, over [Tailscale](https://tailscale.com).**
+**Fast, secure Mac screen sharing over [Tailscale](https://tailscale.com). Share individual windows, apps or a whole desktop from one Mac to another Mac, iPhone or iPad on your tailnet.**
 
 ![Tailgate opening a remote Safari window, launching an app, and switching to the other Mac's desktop as a Space](docs/demo.gif)
 
-Tailgate streams windows from a host Mac (say, a headless Mac mini) to your Mac, iPhone or iPad. Each one becomes a real, resizable window you can click, type and scroll in.
+Tailgate is a remote desktop app for macOS and iOS that streams windows from a host Mac (say, a headless Mac mini) to your Mac, iPhone or iPad. Each one becomes a real, resizable window you can click, type and scroll in, as if the app were running on your own machine.
 
 - **One window at a time.** Every remote window is a native window here, with its own Dock icon.
 - **Launch apps.** Open any app on the host, running or not.
@@ -131,8 +131,8 @@ The code is in `Sources/`: `TailgateCore` (protocol and networking), `TailgateHo
 
 ## Acknowledgements
 
-Inspired by [Beam](https://beam.win). Tailgate is an independent project, not affiliated with or endorsed by Beam or Tailscale. "Tailscale" is a trademark of Tailscale Inc.
+Tailgate is an independent project, not affiliated with or endorsed by Tailscale. "Tailscale" is a trademark of Tailscale Inc.
 
 ## License
 
-[MIT](LICENSE) © 2026 ZMH LLC
+[MIT](LICENSE)
