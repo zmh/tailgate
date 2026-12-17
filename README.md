@@ -2,7 +2,7 @@
 
 **Fast, secure Mac screen sharing over [Tailscale](https://tailscale.com). Share individual windows, apps or a whole desktop from one Mac to another Mac, iPhone or iPad on your tailnet.**
 
-![Tailgate opening a remote Safari window, launching an app, and switching to the other Mac's desktop as a Space](docs/demo.gif)
+![Tailgate opening a remote Safari window, launching an app, and switching to the other Mac's desktop as a Space](docs/demo.webp)
 
 Tailgate is a remote desktop app for macOS and iOS that streams windows from a host Mac (say, a headless Mac mini) to your Mac, iPhone or iPad. Each one becomes a real, resizable window you can click, type and scroll in, as if the app were running on your own machine.
 
