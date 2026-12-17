@@ -1,0 +1,121 @@
+name: Release
+
+# Push a tag like v0.2.0 to build, sign, notarize and publish a GitHub Release.
+# The newest release is always downloadable from
+#   https://github.com/<owner>/<repo>/releases/latest/download/Tailgate.dmg
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (e.g. 0.2.0). Builds the artifacts without publishing a release."
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: write   # create the release
+    env:
+      VERSION: ${{ github.event.inputs.version || github.ref_name }}
+      BUILD_NUMBER: ${{ github.run_number }}
+      ARCHS: arm64 x86_64
+      PUBLISH: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # A published release is what people are told to download, so it must be signed and notarized.
+      # Manual runs may go without secrets; they produce ad-hoc-signed artifacts for testing.
+      - name: Check signing secrets
+        env:
+          HAVE_CERT: ${{ secrets.MACOS_CERTIFICATE_P12 != '' && secrets.MACOS_SIGNING_IDENTITY != '' }}
+          HAVE_NOTARY: ${{ (secrets.NOTARY_KEY_ID != '' && secrets.NOTARY_ISSUER_ID != '' && secrets.NOTARY_KEY != '') || (secrets.APPLE_ID != '' && secrets.APPLE_TEAM_ID != '' && secrets.APPLE_APP_PASSWORD != '') }}
+        run: |
+          echo "SIGNED=$HAVE_CERT" >> "$GITHUB_ENV"
+          echo "NOTARIZED=$HAVE_NOTARY" >> "$GITHUB_ENV"
+          if [ "$PUBLISH" = "true" ] && { [ "$HAVE_CERT" != "true" ] || [ "$HAVE_NOTARY" != "true" ]; }; then
+            echo "::error::Refusing to publish a release that is not signed and notarized. Add the secrets listed in the README."
+            exit 1
+          fi
+          if [ "$HAVE_CERT" != "true" ]; then
+            echo "::warning::No signing certificate; this build is ad-hoc signed and not notarized."
+          fi
+
+      - name: Import Developer ID certificate
+        if: env.SIGNED == 'true'
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          CERT="$RUNNER_TEMP/cert.p12"
+          (umask 077; printf '%s' "$MACOS_CERTIFICATE_P12" | base64 --decode > "$CERT")
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 3600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          # Only codesign may use the key (no -A, which would let any tool on the runner use it).
+          security import "$CERT" -P "$MACOS_CERTIFICATE_PASSWORD" -t cert -f pkcs12 -k "$KEYCHAIN" -T /usr/bin/codesign
+          rm -f "$CERT"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KEYCHAIN"
+
+      - name: Build (universal, hardened runtime)
+        env:
+          TAILGATE_SIGN_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY || '-' }}
+          HARDENED: "1"
+        run: |
+          xcodebuild -version
+          scripts/build-app.sh
+
+      - name: Notarize and package
+        env:
+          TAILGATE_SIGN_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: scripts/package-release.sh
+
+      - name: Clean up keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+
+      - name: Verify Gatekeeper accepts the installer
+        if: env.SIGNED == 'true' && env.NOTARIZED == 'true'
+        run: |
+          xcrun stapler validate build/Tailgate.app
+          xcrun stapler validate dist/Tailgate.dmg
+          spctl --assess --type execute --verbose=2 build/Tailgate.app
+          spctl --assess --type open --context context:primary-signature --verbose=2 dist/Tailgate.dmg
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Tailgate-${{ env.VERSION }}
+          path: dist/*
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # A tag with a suffix (v0.3.0-beta.1) is a prerelease, which "latest" skips.
+          FLAGS=()
+          case "$TAG" in *-*) FLAGS+=(--prerelease) ;; esac
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "Tailgate ${TAG#v}" "${FLAGS[@]}"

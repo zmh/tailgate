@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Pull requests from forks run this workflow, so it gets no secrets and a read-only token.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: Build (Mac, universal)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build app (ad-hoc signed)
+        env:
+          ARCHS: arm64 x86_64
+          TAILGATE_SIGN_IDENTITY: "-"
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: scripts/build-app.sh
+
+      - name: Smoke test CLI
+        run: build/Tailgate.app/Contents/MacOS/Tailgate help
+
+      - name: Zip app
+        run: ditto -c -k --keepParent build/Tailgate.app Tailgate-ci.zip
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Tailgate-${{ github.sha }}
+          path: Tailgate-ci.zip
+          retention-days: 14
+
+  ios:
+    name: Build (iPhone and iPad)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Build for the simulator
+        run: |
+          xcodebuild -project iOS/Tailgate.xcodeproj -scheme TailgateiOS \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build

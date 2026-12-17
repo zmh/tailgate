@@ -1,0 +1,411 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		191F9039B8282FE7D79B7855 /* MacStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 302B1F0C14A64ACA6790412E /* MacStore.swift */; };
+		1D7F9C0199D0248AD642E7DD /* TailgateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E37FB9C44FA9712D6495D02 /* TailgateApp.swift */; };
+		2E70FA89C5CAF83781257FE7 /* RemoteCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 897D4980F21425CF44D03348 /* RemoteCanvas.swift */; };
+		5EB5AAFD8D153386A83100B6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63831E62F3A6D92079A7D99F /* Assets.xcassets */; };
+		785BABF0EE01B15A2148E26C /* TailgateCore in Frameworks */ = {isa = PBXBuildFile; productRef = A870FF6D040CA767F50BE321 /* TailgateCore */; };
+		939FA320E91CCA1E53A7CF27 /* RemoteConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3B2A9D2AFD5704BA8382E9 /* RemoteConnection.swift */; };
+		A5B37D82EC392B71F3F9D735 /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657EACD7A8212519B12B9BD0 /* Sheets.swift */; };
+		AA5D38AB16A27DFB799BE895 /* RemoteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5281D22B1B61ED061AF30FBF /* RemoteScreen.swift */; };
+		B9A01CCFC7FC8F96F4B8D66B /* TailgateMedia in Frameworks */ = {isa = PBXBuildFile; productRef = 08DE0E9891C7D4DDE3C4AA2B /* TailgateMedia */; };
+		E0102EFE316A972AEFED361B /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF51E162E3F473BE02439C7 /* KeyMap.swift */; };
+		E0EB03AE6DBF70498D4C1177 /* BrowserScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26CA05259C9C5A45E2BC0A14 /* BrowserScreen.swift */; };
+		F55729CA408346D4D26B6CFF /* RemoteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67FBBA830BE70B2905DF0314 /* RemoteSession.swift */; };
+		FD99D7BBF293EAEEDA4417B8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D4543BE7B30A37A3E33EDFB9 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0E550A9884053EBB42F69658 /* tailscale-window-sharing */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "tailscale-window-sharing"; path = ..; sourceTree = SOURCE_ROOT; };
+		26CA05259C9C5A45E2BC0A14 /* BrowserScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserScreen.swift; sourceTree = "<group>"; };
+		302B1F0C14A64ACA6790412E /* MacStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStore.swift; sourceTree = "<group>"; };
+		33572377913DC38F8921EF4D /* TailgateiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TailgateiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E37FB9C44FA9712D6495D02 /* TailgateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TailgateApp.swift; sourceTree = "<group>"; };
+		5281D22B1B61ED061AF30FBF /* RemoteScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteScreen.swift; sourceTree = "<group>"; };
+		63831E62F3A6D92079A7D99F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		657EACD7A8212519B12B9BD0 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sheets.swift; sourceTree = "<group>"; };
+		67FBBA830BE70B2905DF0314 /* RemoteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteSession.swift; sourceTree = "<group>"; };
+		7603FF16EFD133A018BF6C38 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		897D4980F21425CF44D03348 /* RemoteCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCanvas.swift; sourceTree = "<group>"; };
+		8F3B2A9D2AFD5704BA8382E9 /* RemoteConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConnection.swift; sourceTree = "<group>"; };
+		ADF51E162E3F473BE02439C7 /* KeyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMap.swift; sourceTree = "<group>"; };
+		D4543BE7B30A37A3E33EDFB9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		"TEMP_B48F2E68-15B4-4829-8878-B2A84A1CC31A" /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		31C17073C8C777908320FACB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				785BABF0EE01B15A2148E26C /* TailgateCore in Frameworks */,
+				B9A01CCFC7FC8F96F4B8D66B /* TailgateMedia in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		065A16FF0EAEE1DF8C324159 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				0E550A9884053EBB42F69658 /* tailscale-window-sharing */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		58642BDBBA777BF4F8DA7217 = {
+			isa = PBXGroup;
+			children = (
+				BA28704C1E15FBD26FD88383 /* App */,
+				065A16FF0EAEE1DF8C324159 /* Packages */,
+				DA64A10DEA515401874CEB5B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BA28704C1E15FBD26FD88383 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				63831E62F3A6D92079A7D99F /* Assets.xcassets */,
+				26CA05259C9C5A45E2BC0A14 /* BrowserScreen.swift */,
+				7603FF16EFD133A018BF6C38 /* Info.plist */,
+				ADF51E162E3F473BE02439C7 /* KeyMap.swift */,
+				302B1F0C14A64ACA6790412E /* MacStore.swift */,
+				D4543BE7B30A37A3E33EDFB9 /* PrivacyInfo.xcprivacy */,
+				897D4980F21425CF44D03348 /* RemoteCanvas.swift */,
+				8F3B2A9D2AFD5704BA8382E9 /* RemoteConnection.swift */,
+				5281D22B1B61ED061AF30FBF /* RemoteScreen.swift */,
+				67FBBA830BE70B2905DF0314 /* RemoteSession.swift */,
+				657EACD7A8212519B12B9BD0 /* Sheets.swift */,
+				4E37FB9C44FA9712D6495D02 /* TailgateApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DA64A10DEA515401874CEB5B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				33572377913DC38F8921EF4D /* TailgateiOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		"TEMP_17266EA4-8595-4BAA-A87E-CE5BC7D93DB5" /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				"TEMP_B48F2E68-15B4-4829-8878-B2A84A1CC31A" /* Config.xcconfig */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D6886FE5047D420E500FA2EB /* TailgateiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8607AD1B09218F2F9D4DA9F0 /* Build configuration list for PBXNativeTarget "TailgateiOS" */;
+			buildPhases = (
+				54ADA198AF8B63E23F22E58E /* Sources */,
+				3752105CA904526877BB08BA /* Resources */,
+				31C17073C8C777908320FACB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TailgateiOS;
+			packageProductDependencies = (
+				A870FF6D040CA767F50BE321 /* TailgateCore */,
+				08DE0E9891C7D4DDE3C4AA2B /* TailgateMedia */,
+			);
+			productName = TailgateiOS;
+			productReference = 33572377913DC38F8921EF4D /* TailgateiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		51EB32BAAD73731A87D61F63 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					D6886FE5047D420E500FA2EB = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 97785D094BD0A64A8322AE27 /* Build configuration list for PBXProject "Tailgate" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 58642BDBBA777BF4F8DA7217;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				837547E3B0DF35B07C421386 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DA64A10DEA515401874CEB5B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D6886FE5047D420E500FA2EB /* TailgateiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3752105CA904526877BB08BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5EB5AAFD8D153386A83100B6 /* Assets.xcassets in Resources */,
+				FD99D7BBF293EAEEDA4417B8 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		54ADA198AF8B63E23F22E58E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0EB03AE6DBF70498D4C1177 /* BrowserScreen.swift in Sources */,
+				E0102EFE316A972AEFED361B /* KeyMap.swift in Sources */,
+				191F9039B8282FE7D79B7855 /* MacStore.swift in Sources */,
+				2E70FA89C5CAF83781257FE7 /* RemoteCanvas.swift in Sources */,
+				939FA320E91CCA1E53A7CF27 /* RemoteConnection.swift in Sources */,
+				AA5D38AB16A27DFB799BE895 /* RemoteScreen.swift in Sources */,
+				F55729CA408346D4D26B6CFF /* RemoteSession.swift in Sources */,
+				A5B37D82EC392B71F3F9D735 /* Sheets.swift in Sources */,
+				1D7F9C0199D0248AD642E7DD /* TailgateApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		61E87C86EFEEFE6E5A05FBEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TAILGATE_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = TailgateiOS;
+				PRODUCT_NAME = Tailgate;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A13C3027688B6FA54385E9B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TAILGATE_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = TailgateiOS;
+				PRODUCT_NAME = Tailgate;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C2B1280DA8FDB680228BC19D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_B48F2E68-15B4-4829-8878-B2A84A1CC31A" /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F0A4EB8574E38ADBCE88EB46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = "TEMP_B48F2E68-15B4-4829-8878-B2A84A1CC31A" /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8607AD1B09218F2F9D4DA9F0 /* Build configuration list for PBXNativeTarget "TailgateiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A13C3027688B6FA54385E9B1 /* Debug */,
+				61E87C86EFEEFE6E5A05FBEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		97785D094BD0A64A8322AE27 /* Build configuration list for PBXProject "Tailgate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2B1280DA8FDB680228BC19D /* Debug */,
+				F0A4EB8574E38ADBCE88EB46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		837547E3B0DF35B07C421386 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		08DE0E9891C7D4DDE3C4AA2B /* TailgateMedia */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TailgateMedia;
+		};
+		A870FF6D040CA767F50BE321 /* TailgateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TailgateCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 51EB32BAAD73731A87D61F63 /* Project object */;
+}

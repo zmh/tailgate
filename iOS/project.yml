@@ -1,0 +1,58 @@
+# The iPhone and iPad app. Generate the Xcode project with `xcodegen` in this folder.
+name: Tailgate
+options:
+  bundleIdPrefix: com.zmhllc
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+packages:
+  Tailgate:
+    path: ..
+targets:
+  TailgateiOS:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - package: Tailgate
+        product: TailgateCore
+      - package: Tailgate
+        product: TailgateMedia
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(TAILGATE_BUNDLE_ID)
+        PRODUCT_NAME: Tailgate
+        PRODUCT_MODULE_NAME: TailgateiOS
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Tailgate
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: Tailgate connects to your Macs over Tailscale.
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight

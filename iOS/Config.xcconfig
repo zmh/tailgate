@@ -1,0 +1,4 @@
+// Signing is yours to set: put DEVELOPMENT_TEAM (and, if you like, TAILGATE_BUNDLE_ID) in
+// Local.xcconfig next to this file. That file is not checked in.
+TAILGATE_BUNDLE_ID = com.zmhllc.tailgate
+#include? "Local.xcconfig"
